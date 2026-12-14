@@ -338,6 +338,7 @@ jobs:
   publish-bunnycdn:
     name: BunnyCDN
     needs: assemble
+    if: ${{ vars.BUNNYCDN_ENABLED == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     concurrency:
