@@ -1,6 +1,3 @@
-[submodule "nullray"]
-	path = nullray
-	url = https://git.quad4.io/tools/nullray.git
 [submodule "Ren-TUI"]
 	path = Ren-TUI
 	url = https://github.com/Quad4-Software/Ren-TUI.git
