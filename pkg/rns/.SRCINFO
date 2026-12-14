@@ -1,6 +1,6 @@
 pkgbase = rns
 	pkgdesc = Reticulum Network Stack (Python)
-	pkgver = 1.6.1
+	pkgver = 1.6.2
 	pkgrel = 1
 	url = https://reticulum.network/
 	install = rns.install
@@ -14,7 +14,7 @@ pkgbase = rns
 	depends = python-cryptography
 	depends = python-pyserial
 	options = !strip
-	source = https://files.pythonhosted.org/packages/9f/49/6e12a00bd534de00a4a41dd988b0a8115eef2bd49dc3f2e613371a252f1c/rns-1.6.1.tar.gz
-	sha256sums = 7f07563a8b87dd750a5f2f310f837e42ffbeb5818469b22956fe2c60c70efb00
+	source = https://files.pythonhosted.org/packages/72/8e/06ea1436b24c74a71cbbbb0fb1212ef1f8a119892dc91ce825243a1be41f/rns-1.6.2.tar.gz
+	sha256sums = 598c4f521f934b97a21d856357a8e34063625c15c8010486ec54798d7e8e5f70
 
 pkgname = rns

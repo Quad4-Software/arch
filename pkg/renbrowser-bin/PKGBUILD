@@ -1,6 +1,6 @@
 # Maintainer: Quad4.io <ivan@quad4.io>
 pkgname=renbrowser-bin
-pkgver=0.5.1
+pkgver=0.6.4
 pkgrel=1
 pkgdesc='Modern browser for the Reticulum Network (Reticulum-Go)'
 arch=('x86_64' 'aarch64')
@@ -15,9 +15,9 @@ source=("https://github.com/Quad4-Software/Ren-Browser/archive/refs/tags/v${pkgv
 source_x86_64=("renbrowser-linux-amd64-${pkgver}::https://github.com/Quad4-Software/Ren-Browser/releases/download/v${pkgver}/renbrowser-linux-amd64")
 source_aarch64=("renbrowser-linux-arm64-${pkgver}::https://github.com/Quad4-Software/Ren-Browser/releases/download/v${pkgver}/renbrowser-linux-arm64")
 # AUTO-SUMS-BEGIN
-sha256sums=('c929c9fbeb10648205b760030b3ad9063c0d787913aacbd836237e7c49baf5c6')
-sha256sums_x86_64=('03a1c4629d497680b19ba4f5dfff5782f3ca5c5f711b1d9b40526e5266d0e53b')
-sha256sums_aarch64=('7ee85dcc3b8d59dc1d8871decb7132cb2f9a2f4cb37d3242b5df79a9902fc62a')
+sha256sums=('e1761fc2d1233ed473e51e24b5bf7614aa03dbb44a2198b172a300f8496521d1')
+sha256sums_x86_64=('21c40d255a0a7d4bba23d56fee106de2aeccedec20df236689c6a64bfbcc1873')
+sha256sums_aarch64=('c35d38f29e301849b21b074c91096dc7e8edf699e3f08c9533001fb79b95909e')
 # AUTO-SUMS-END
 
 package() {

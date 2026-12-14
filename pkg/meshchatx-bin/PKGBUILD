@@ -1,6 +1,6 @@
 # Maintainer: Quad4.io <ivan@quad4.io>
 pkgname=meshchatx-bin
-pkgver=4.12.0
+pkgver=4.13.0
 pkgrel=1
 pkgdesc='All-in-one Reticulum client (prebuilt AppImage)'
 arch=('x86_64' 'aarch64')
@@ -17,9 +17,9 @@ source=("https://github.com/Quad4-Software/MeshChatX/archive/refs/tags/v${pkgver
 source_x86_64=("ReticulumMeshChatX-v${pkgver}-linux-x64.AppImage::https://github.com/Quad4-Software/MeshChatX/releases/download/v${pkgver}/ReticulumMeshChatX-v${pkgver}-linux-x64.AppImage")
 source_aarch64=("ReticulumMeshChatX-v${pkgver}-linux-arm64.AppImage::https://github.com/Quad4-Software/MeshChatX/releases/download/v${pkgver}/ReticulumMeshChatX-v${pkgver}-linux-arm64.AppImage")
 # AUTO-SUMS-BEGIN
-sha256sums=('b2feac60eae2f19d3007f09414bd00ecca44721d90bf99b9ad071d639f2c2ad3')
-sha256sums_x86_64=('08098dba07603a2923b87c41395b575ab220dff104095ce3e8567ef881d145ef')
-sha256sums_aarch64=('a7c507b244e91526dd0b75afc7815fd02824dc7e5b83d7d8b0f19228476fa3b2')
+sha256sums=('8f35e9f7067b929006088889a0942e7c72251b879b3c3336a4b2d7ac6b282d83')
+sha256sums_x86_64=('84b4f279c90471a415924941b7c3d81357253af04d123b357122cee77782f34b')
+sha256sums_aarch64=('08645755d23e5175a5bbe06ef57532b7e4895716084abc69946ccbf56bd9e610')
 # AUTO-SUMS-END
 
 package() {

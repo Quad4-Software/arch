@@ -1,6 +1,6 @@
 # Maintainer: Quad4.io <ivan@quad4.io>
 pkgname=reticulum-go-bin
-pkgver=1.6.0
+pkgver=1.6.3
 pkgrel=1
 pkgdesc='Reticulum network stack (Go), prebuilt release binary'
 arch=('x86_64' 'aarch64' 'armv7h')
@@ -18,10 +18,10 @@ source_x86_64=("reticulum-go-linux-amd64-${pkgver}::https://github.com/Quad4-Sof
 source_aarch64=("reticulum-go-linux-arm64-${pkgver}::https://github.com/Quad4-Software/Reticulum-Go/releases/download/v${pkgver}/reticulum-go-linux-arm64")
 source_armv7h=("reticulum-go-linux-arm-${pkgver}::https://github.com/Quad4-Software/Reticulum-Go/releases/download/v${pkgver}/reticulum-go-linux-arm")
 # AUTO-SUMS-BEGIN
-sha256sums=('2e4bd99fb7a7a88f0c60e3f737efb6edfbd42c525b6032f2e961fbd5560cfca5')
-sha256sums_x86_64=('fb2ec5626beae472b8118c733940e47f0889f30284d4aa0db143b44717e0b211')
-sha256sums_aarch64=('f3bf8e23e73b864ca6591d1129712ecd9364c2fa2b9b95c00dcc8a0f543c4d63')
-sha256sums_armv7h=('5eb908c0c2fcfd4abaabca9570e33b74f3c8b850605ad56b47ce1cc970b10aa2')
+sha256sums=('a2af4dfcd0874e484127bd936f4bfa6fc1a2d72e133d47c11b98fa265cbd2703')
+sha256sums_x86_64=('1b3aab678c259cc7c61da49b706d2320933ffd145fdc4b67cf756ea2c0bae638')
+sha256sums_aarch64=('c002be256a7e5f1c078f34ac5c49f1361c26ad803d035a10aa6ed5c6906c5245')
+sha256sums_armv7h=('dc6fe4811f7cb3e5d72e40d2c027fdf54f82dc070b4c54788a59dce1a77d6688')
 # AUTO-SUMS-END
 
 package() {

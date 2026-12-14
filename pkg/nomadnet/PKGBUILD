@@ -1,6 +1,6 @@
 # Maintainer: Quad4.io <ivan@quad4.io>
 pkgname=nomadnet
-pkgver=1.5.1
+pkgver=1.5.2
 pkgrel=1
 pkgdesc='Off-grid encrypted messaging client for Reticulum'
 arch=('any')
@@ -10,17 +10,17 @@ depends=('python' 'rns' 'lxmf' 'python-urwid' 'python-qrcode')
 makedepends=('python-build' 'python-installer' 'python-wheel' 'python-setuptools')
 options=('!strip')
 install=nomadnet.install
-source=("https://files.pythonhosted.org/packages/64/6d/d60ec43dabba7bda681e49ad76ac133b5ccb2b2588581b9486d1672e287a/nomadnet-1.5.1.tar.gz")
+source=("https://files.pythonhosted.org/packages/79/0b/325b16abda9eb2314e54c0458f9d4294e6d9f0d67e702c34c134d5861166/nomadnet-1.5.2.tar.gz")
 # AUTO-SUMS-BEGIN
-sha256sums=('fc340de0f14b313ebfe81f07ac1c836a84077766308b73f2df358134b71deed6')
+sha256sums=('01cdd09d6db61bd01032637647f252762cb7b35f029682e8f0aa6d987a23cbd0')
 # AUTO-SUMS-END
 
 build() {
-	cd "$srcdir/nomadnet-1.5.1"
+	cd "$srcdir/nomadnet-1.5.2"
 	python -m build --wheel --no-isolation
 }
 
 package() {
-	cd "$srcdir/nomadnet-1.5.1"
+	cd "$srcdir/nomadnet-1.5.2"
 	python -m installer --destdir="$pkgdir" dist/*.whl
 }
