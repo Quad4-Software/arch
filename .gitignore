@@ -14,7 +14,6 @@ pkg/*/*.AppImage
 *.tar.gz
 *.tar.zst
 *.tar.xz
-pkg/nullray-git/nullray/
 .SRCINFO.bak
 keys/quad4-private.asc
 __pycache__/
