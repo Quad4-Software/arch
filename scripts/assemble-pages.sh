@@ -12,10 +12,6 @@ PUB="$ROOT/public"
 rm -rf "$PUB"
 mkdir -p "$PUB"
 
-if [ -d "$ROOT/repo" ]; then
-	cp -aL "$ROOT/repo/." "$PUB/"
-	find "$PUB" -name '*.old*' -exec rm -f {} +
-fi
 if [ -d "$ROOT/site/icons" ]; then
 	cp -a "$ROOT/site/icons/." "$PUB/icons/"
 fi
@@ -38,19 +34,23 @@ fi
 
 files_inc="$(mktemp)"
 trap 'rm -f "$files_inc"' EXIT
-find "$PUB" \( -name '*.pkg.tar.zst' -o -name '*.db' -o -name '*.db.tar.gz' -o -name '*.files' -o -name '*.files.tar.gz' \) \
-	| sed "s|^$PUB/||" | LC_ALL=C sort | {
+if [ -d "$ROOT/repo" ]; then
+	find "$ROOT/repo" \( -name '*.pkg.tar.zst' -o -name '*.db' -o -name '*.db.tar.gz' -o -name '*.files' -o -name '*.files.tar.gz' \) \
+		| sed "s|^$ROOT/repo/||" | LC_ALL=C sort
+fi | {
 	current=""
 	while IFS= read -r rel; do
 		[ -n "$rel" ] || continue
 		arch="${rel%%/*}"
 		base="${rel#*/}"
+		tag="${RELEASE_PREFIX:-pkg}-$arch"
 		if [ "$arch" != "$current" ]; then
 			[ -n "$current" ] && printf '</ul>\n'
 			printf '<h3>%s</h3>\n<ul>\n' "$arch"
 			current="$arch"
 		fi
-		printf '<li><a href="%s">%s</a></li>\n' "$rel" "$base"
+		printf '<li><a href="https://github.com/%s/%s/releases/download/%s/%s">%s</a></li>\n' \
+			"$GITHUB_ORG" "$GITHUB_REPO" "$tag" "$base" "$base"
 	done
 	if [ -n "$current" ]; then
 		printf '</ul>\n'

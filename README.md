@@ -1,6 +1,6 @@
 # Quad4 Arch
 
-Unofficial [pacman](https://wiki.archlinux.org/title/Pacman) repository for Quad4 software. Hosted at [arch.quad4.io](https://arch.quad4.io).
+Unofficial [pacman](https://wiki.archlinux.org/title/Pacman) repository for Quad4 software. Install instructions live at [arch.quad4.io](https://arch.quad4.io). Package downloads come from rolling GitHub Releases.
 
 ## Install
 
@@ -9,8 +9,7 @@ Append this to `/etc/pacman.conf` after the official `[core]` and `[extra]` bloc
 ```ini
 [quad4]
 SigLevel = PackageRequired DatabaseRequired
-Server = https://cdn.quad4.io/arch/$arch
-Server = https://arch.quad4.io/$arch
+Server = https://github.com/Quad4-Software/arch/releases/download/pkg-$arch
 ```
 
 Then:
@@ -20,7 +19,7 @@ sudo pacman -Syu
 sudo pacman -S reticulum-go-bin meshchatx-bin meshchatx-beta-bin meshchatx-testing-bin renbrowser-bin ren-tui-bin rns lxmf nomadnet
 ```
 
-The first Server is [cdn.quad4.io](https://cdn.quad4.io). The second is a rolling GitHub Release named `pkg-$arch`.
+The server is a rolling GitHub Release named `pkg-$arch`.
 
 Packages and the database are signed. Add the packaging key before the first update:
 

@@ -232,8 +232,7 @@
 	<p>Append this after the official <code>[core]</code> and <code>[extra]</code> blocks, or copy the contents of <a href="pacman-quad4.conf">pacman-quad4.conf</a>.</p>
 	<pre>[quad4]
 SigLevel = PackageRequired DatabaseRequired
-Server = https://cdn.quad4.io/arch/$arch
-Server = https://arch.quad4.io/$arch</pre>
+Server = https://github.com/Quad4-Software/arch/releases/download/pkg-$arch</pre>
 
 	<h3>2. Import the packaging key</h3>
 	<pre>sudo pacman-key --recv-key 97B937E980BDD9C89F06D7FA3BCCE6B7FB4AE3B5 --keyserver keyserver.ubuntu.com
@@ -251,7 +250,7 @@ sudo pacman-key --lsign 97B937E980BDD9C89F06D7FA3BCCE6B7FB4AE3B5</pre>
 	<pre>sudo pacman -Sy
 sudo pacman -S meshchatx-bin</pre>
 
-	<p class="muted">The primary server is <code>cdn.quad4.io</code>; GitHub Releases is the fallback. The public key is also in the repo at <a href="https://github.com/Quad4-Software/arch/blob/master/keys/quad4.gpg">keys/quad4.gpg</a>.</p>
+	<p class="muted">Packages are served from rolling GitHub Releases. The public key is also in the repo at <a href="https://github.com/Quad4-Software/arch/blob/master/keys/quad4.gpg">keys/quad4.gpg</a>.</p>
 
 	<h2>Packages</h2>
 	<table class="packages">
@@ -262,6 +261,7 @@ sudo pacman -S meshchatx-bin</pre>
 			<tr><td><code>reticulum-go-bin</code></td><td>Reticulum-Go, prebuilt release</td></tr>
 			<tr><td><code>reticulum-go-git</code></td><td>Reticulum-Go from master</td></tr>
 			<tr><td><code>meshchatx-bin</code></td><td>MeshChatX AppImage</td></tr>
+			<tr><td><code>meshchatx-beta-bin</code> / <code>meshchatx-testing-bin</code></td><td>MeshChatX beta and testing AppImages</td></tr>
 			<tr><td><code>meshchatx-git</code></td><td>MeshChatX from master</td></tr>
 			<tr><td><code>renbrowser-bin</code></td><td>Ren Browser, prebuilt release</td></tr>
 			<tr><td><code>renbrowser-git</code></td><td>Ren Browser from master</td></tr>
@@ -269,6 +269,7 @@ sudo pacman -S meshchatx-bin</pre>
 			<tr><td><code>gorrcd-git</code> / <code>golxmd-git</code></td><td>reticulum-go-protocols daemons from master</td></tr>
 			<tr><td><code>rns</code> / <code>lxmf</code> / <code>nomadnet</code></td><td>External Python packages (PyPI)</td></tr>
 			<tr><td><code>lxmfy</code> / <code>rns-page-node</code> / <code>pip-rns</code></td><td>Quad4 Python packages (PyPI)</td></tr>
+			<tr><td><code>ren-tui-bin</code></td><td>Ren TUI, prebuilt release</td></tr>
 		</tbody>
 	</table>
 	<p class="muted"><code>*-bin</code> conflicts with <code>*-git</code> for the same app. Old bare names are replaced by <code>*-bin</code> on upgrade.</p>
