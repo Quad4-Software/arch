@@ -1,12 +1,12 @@
 # Maintainer: Quad4.io <ivan@quad4.io>
 pkgname=nullray-git
-pkgver=0.9.0.r18.g8592677
+pkgver=0.9.0.r19.gf9d5b6e
 pkgrel=1
 pkgdesc='Terminal coding agent in Odin, built from git'
 arch=('x86_64')
 url='https://git.quad4.io/tools/nullray'
 license=('0BSD')
-makedepends=('git' 'odin')
+makedepends=('git' 'curl' 'cmake' 'ninja' 'go' 'clang')
 provides=('nullray')
 conflicts=('nullray-bin' 'nullray')
 replaces=('nullray-bin')
@@ -28,7 +28,8 @@ pkgver() {
 
 build() {
 	cd "$srcdir/nullray"
-	make
+	bash scripts/ensure-odin.sh "$srcdir/odin-toolchain"
+	make ODIN="$srcdir/odin-toolchain/odin"
 }
 
 package() {
