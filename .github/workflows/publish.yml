@@ -296,6 +296,24 @@ jobs:
           path: public
           include-hidden-files: true
 
+      # deploy-pages reads the artifact list once. The upload can still be
+      # propagating, so wait until the API sees it.
+      - name: Wait for Pages artifact
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+        run: |
+          for _ in $(seq 1 24); do
+            count="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq '.total_count')"
+            if [ "$count" -gt 0 ]; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "github-pages artifact not visible after 2 minutes" >&2
+          exit 1
+
       - name: Deploy Pages
         id: deploy
         uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
