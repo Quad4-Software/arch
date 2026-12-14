@@ -49,6 +49,7 @@ load_pkg_conf() {
 	[ -f "$_conf" ] || die "missing pkg.conf for ${_pkg}"
 	KIND=
 	GITHUB=
+	GIT_URL=
 	TAG=
 	BRANCH=
 	SOURCE_TARBALL=
@@ -76,8 +77,13 @@ load_pkg_conf() {
 	. "$_conf"
 	: "${KIND:?${_pkg} pkg.conf missing KIND}"
 	case "$KIND" in
-	binary | git)
+	binary)
 		: "${GITHUB:?${_pkg} pkg.conf missing GITHUB}"
+		;;
+	git)
+		if [ -z "${GITHUB:-}" ] && [ -z "${GIT_URL:-}" ]; then
+			die "${_pkg} pkg.conf missing GITHUB or GIT_URL"
+		fi
 		;;
 	python)
 		: "${PYPI_NAME:?${_pkg} pkg.conf missing PYPI_NAME}"
@@ -87,7 +93,7 @@ load_pkg_conf() {
 		die "${_pkg}: unknown KIND=$KIND"
 		;;
 	esac
-	export KIND GITHUB TAG BRANCH SOURCE_TARBALL CONFLICTS PROVIDES REPLACES
+	export KIND GITHUB GIT_URL TAG BRANCH SOURCE_TARBALL CONFLICTS PROVIDES REPLACES
 	export ASSET_x86_64 ASSET_aarch64 ASSET_armv7h ARCHES
 	export VERIFY COSIGN_PUB SLSA_PROVENANCE SLSA_SOURCE_URI
 	export INCLUDE_PRERELEASE PYPI_NAME VERSION SHA256SUMS

@@ -1,0 +1,19 @@
+pkgbase = nullray-git
+	pkgdesc = Terminal coding agent in Odin, built from git
+	pkgver = 0.9.0.r18.g8592677
+	pkgrel = 1
+	url = https://git.quad4.io/tools/nullray
+	install = nullray-git.install
+	arch = x86_64
+	license = 0BSD
+	makedepends = git
+	makedepends = odin
+	provides = nullray
+	conflicts = nullray-bin
+	conflicts = nullray
+	replaces = nullray-bin
+	options = !debug
+	source = git+https://git.quad4.io/tools/nullray.git#branch=master
+	sha256sums = SKIP
+
+pkgname = nullray-git
